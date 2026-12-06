@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Poetry Nook — Read, Save &amp; Write Poetry</title>
+    <meta
+      name="description"
+      content="A warm pink corner to discover poems, save favorite lines, and write your own."
+    />
+    <meta name="author" content="The Poetry Nook" />
+    <meta property="og:title" content="The Poetry Nook — Read, Save &amp; Write Poetry" />
+    <meta
+      property="og:description"
+      content="Discover public poems, keep the ones you love, and write your own in a quiet place."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="poetry-shell">
+      <header class="poetry-header">
+        <div class="poetry-container header-inner">
+          <div class="brand-lockup">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                <path d="M16 8 2 22" />
+                <path d="M17.5 15H9" />
+              </svg>
+            </span>
+            <div>
+              <p class="brand-name">The Poetry Nook</p>
+              <p class="brand-caption">A Gift For You</p>
+            </div>
+          </div>
+          <p class="header-note">Read slowly. Keep what stays.</p>
+          <nav class="poetry-nav" role="tablist" aria-label="Poetry sections">
+            <button
+              type="button"
+              id="tab-discover"
+              class="poetry-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-discover"
+              data-view="discover"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 7v14" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              </svg>
+              <span>Discover</span>
+            </button>
+            <button
+              type="button"
+              id="tab-mine"
+              class="poetry-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-mine"
+              data-view="mine"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              <span>My Poems</span>
+              <span class="tab-count" id="count-mine">0</span>
+            </button>
+            <button
+              type="button"
+              id="tab-saved"
+              class="poetry-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-saved"
+              data-view="saved"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              <span>Saved</span>
+              <span class="tab-count" id="count-saved">0</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="poetry-container poetry-main">
+        <p class="poetry-notice" id="notice" role="status" hidden></p>
+
+        <!-- Discover -->
+        <section
+          id="panel-discover"
+          role="tabpanel"
+          aria-labelledby="tab-discover"
+          tabindex="0"
+          class="poetry-panel"
+        >
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">A poem for this moment</p>
+              <h1>Let a poem find you.</h1>
+            </div>
+            <span class="source-note">From PoetryDB</span>
+          </div>
+
+          <div class="discovery-layout">
+            <article class="poem-reader" aria-live="polite">
+              <div class="reader-topline">
+                <span class="reader-label">A little reading</span>
+                <span class="reader-flourish" aria-hidden="true">✳</span>
+              </div>
+
+              <div class="poem-loading" id="poem-loading" role="status">Turning a page…</div>
+
+              <div class="poem-error" id="poem-error" hidden>
+                <p role="alert" id="poem-error-text"></p>
+                <button type="button" class="btn btn-outline" id="poem-retry">Try again</button>
+              </div>
+
+              <div id="poem-body" hidden>
+                <div class="poem-copy">
+                  <h2 class="poem-title" id="poem-title"></h2>
+                  <p class="poem-author" id="poem-author"></p>
+                  <div class="poem-lines" id="poem-lines"></div>
+                </div>
+                <div class="reader-actions">
+                  <button type="button" class="btn btn-outline" id="poem-another">
+                    <svg
+                      aria-hidden="true"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22" />
+                      <path d="m18 2 4 4-4 4" />
+                      <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" />
+                      <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.9l-.5-.8" />
+                      <path d="m16 16 4 4-4 4" />
+                    </svg>
+                    Another poem
+                  </button>
+                  <button type="button" class="btn btn-primary" id="poem-save">
+                    <svg
+                      aria-hidden="true"
+                      class="heart-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    </svg>
+                    <span id="poem-save-label">Save this poem</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <aside class="discovery-aside">
+              <figure class="still-life-frame">
+                <img
+                  src="Image.jpg"
+                  alt="An open notebook, pink flower, and berry fountain pen in warm window light"
+                  class="still-life-image"
+                />
+                <figcaption>There is always room for one more line.</figcaption>
+              </figure>
+              <div class="aside-note">
+                <p class="eyebrow">Your little collection</p>
+                <p class="aside-count" id="aside-count">0 poems saved</p>
+                <button type="button" class="btn btn-link text-link" data-goto="saved">
+                  Visit your saved shelf <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- My poems -->
+        <section
+          id="panel-mine"
+          role="tabpanel"
+          aria-labelledby="tab-mine"
+          tabindex="0"
+          class="poetry-panel"
+          hidden
+        >
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">A page of your own</p>
+              <h1>Your writing table.</h1>
+              <p class="page-description">Small thoughts, long poems, words still becoming.</p>
+            </div>
+            <span class="source-note">Saved on this device</span>
+          </div>
+
+          <div class="writing-layout">
+            <form class="writing-composer" id="composer" novalidate>
+              <div class="composer-heading">
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                  <path d="M16 8 2 22" />
+                  <path d="M17.5 15H9" />
+                </svg>
+                <h2 id="composer-title">Start a new poem</h2>
+              </div>
+              <label class="poetry-field">
+                <span>Title</span>
+                <input
+                  class="poetry-input"
+                  id="field-title"
+                  type="text"
+                  placeholder="A name for these words"
+                  maxlength="120"
+                  required
+                />
+              </label>
+              <label class="poetry-field">
+                <span>Your poem</span>
+                <textarea
+                  class="poetry-textarea"
+                  id="field-body"
+                  placeholder="Begin anywhere…"
+                  rows="12"
+                  required
+                ></textarea>
+              </label>
+              <div class="composer-actions">
+                <button type="submit" class="btn btn-primary">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                    <path d="M16 8 2 22" />
+                    <path d="M17.5 15H9" />
+                  </svg>
+                  <span id="composer-submit-label">Save poem</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="composer-cancel" hidden>
+                  Cancel
+                </button>
+              </div>
+            </form>
+
+            <div class="written-shelf">
+              <div class="shelf-heading">
+                <div>
+                  <p class="eyebrow">Kept close</p>
+                  <h2>My poems <span class="shelf-count" id="shelf-count">0</span></h2>
+                </div>
+                <div class="shelf-tools">
+                  <button type="button" class="btn btn-outline btn-sm" id="download-backup">
+                    Download backup
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="upload-backup">
+                    Restore backup
+                  </button>
+                  <input
+                    type="file"
+                    id="backup-file"
+                    accept="application/json,.json"
+                    hidden
+                  />
+                </div>
+              </div>
+              <p class="shelf-hint">
+                Download keeps your poems and saved poems in one JSON file. Restore brings
+                them back if this browser's data is cleared.
+              </p>
+              <div class="poem-list" id="written-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved -->
+        <section
+          id="panel-saved"
+          role="tabpanel"
+          aria-labelledby="tab-saved"
+          tabindex="0"
+          class="poetry-panel"
+          hidden
+        >
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Collected from the poetry shelf</p>
+              <h1>Kept close.</h1>
+              <p class="page-description">The poems you wanted to come back to.</p>
+            </div>
+            <span class="source-note" id="saved-note">0 saved</span>
+          </div>
+
+          <div class="saved-poem-list" id="saved-list"></div>
+        </section>
+      </main>
+
+      <footer class="poetry-footer">
+        <span>The Poetry Nook</span>
+        <span>Words are for keeping.</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
